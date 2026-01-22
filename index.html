@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juego Creativo o No</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;text-align:center;padding:30px}
+  .card{background:#fff;border:1px solid #ccc;border-radius:8px;padding:20px;margin:20px auto;max-width:400px;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+  button{padding:10px 20px;margin:8px;border:none;border-radius:4px;cursor:pointer}
+  .yes{background:#4caf50;color:#fff}
+  .no{background:#f44336;color:#fff}
+  .next{background:#2196f3;color:#fff}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<h1>Creativo o No Creativo</h1>
+<div id="contador">Puntos: <span id="puntos">0</span></div>
+<div id="card" class="card">
+  <p id="situacion"></p>
+  <button class="yes" onclick="responder(true)">Creativo</button>
+  <button class="no" onclick="responder(false)">No creativo</button>
+  <div id="feedback" class="hide"></div>
+  <button id="nextBtn" class="next hide" onclick="siguiente()">Siguiente</button>
+</div>
+
+<script>
+const datos=[
+{txt:"Copiar un trabajo de internet sin cambiar nada",crea:false,exp:"No hay originalidad"},
+{txt:"Inventar una historia con 3 palabras al azar",crea:true,exp:"Se genera algo nuevo"},
+{txt:"Usar un tenedor como destornillador improvisado",crea:true,exp:"Uso no convencional"},
+{txt:"Seguir una receta al pie de la letra",crea:false,exp:"Sin innovación"},
+{txt:"Crear un meme original con tu foto",crea:true,exp:"Nueva idea con humor"},
+{txt:"Pintar un cuadro idéntico al de otro artista",crea:false,exp:"Es copia"},
+{txt:"Diseñar un zapato que se convierte en sillita",crea:true,exp:"Función extra inventada"},
+{txt:"Hacer un PowerPoint con plantilla sin cambios",crea:false,exp:"Sin aporte personal"},
+{txt:"Escribir un final alternativo para tu libro favorito",crea:true,exp:"Re-interpretación"},
+{txt:"Repetir de memoria un discurso ajeno",crea:false,exp:"Solo reproducción"},
+{txt:"Construir un organizador con cajas de cartón",crea:true,exp:"Reutilización creativa"},
+{txt:"Colorear sin salirse de las líneas siguiendo modelo",crea:false,exp:"Tarea reproductiva"},
+{txt:"Inventar un idioma secreto con amigos",crea:true,exp:"Nueva forma de comunicar"},
+{txt:"Resolver un problema matemático con fórmula vista",crea:false,exp:"Aplicación mecánica"},
+{txt:"Idear un nombre original para tu mascota rara",crea:true,exp:"Pensamiento divergente"},
+{txt:"Poner solo emojis como respuesta en un examen",crea:false,exp:"No resuelve el problema"},
+{txt:"Crear una canción con las notas al revés",crea:true,exp:"Experimentación musical"},
+{txt:"Usar la ropa siempre igual que el maniquí",crea:false,exp:"Sin personalización"},
+{txt:"Hacer un mapa mental con dibujos en vez de palabras",crea:true,exp:"Forma nueva de organizar"},
+{txt:"Imprimir un modelo 3D sin modificar archivo",crea:false,exp:"Solo ejecución"}
+];
+let i=0, puntos=0;
+function cargar(){
+  document.getElementById("situacion").textContent=(i+1)+". "+datos[i].txt;
+  document.getElementById("feedback").classList.add("hide");
+  document.getElementById("nextBtn").classList.add("hide");
+}
+function responder(cr){
+  const ok=(cr===datos[i].crea);
+  if(ok){puntos++;actualizarPuntos();}
+  const fb=document.getElementById("feedback");
+  fb.classList.remove("hide");
+  fb.innerHTML=(ok?"✅ Correcto":"❌ Incorrecto")+"<br>"+datos[i].exp;
+  document.getElementById("nextBtn").classList.remove("hide");
+}
+function siguiente(){
+  i++;
+  if(i>=datos.length){alert("Juego terminado. Puntos: "+puntos);i=0;puntos=0;actualizarPuntos();}
+  cargar();
+}
+function actualizarPuntos(){
+  document.getElementById("puntos").textContent=puntos;
+}
+cargar();
+</script>
+</body>
+</html>
